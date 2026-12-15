@@ -1,0 +1,15 @@
+Pohl.power_gap (C : ℤ) (N : ℕ) :
+  ∃ n,
+    N < n ∧
+      Barrier.Composite n ∧
+        Squarefree n ∧
+          (∀ (p : ℕ), Nat.Prime p → p ∣ n → N < p) ∧ C < Pohl.D n ∧ 0 < Pohl.D n ∧ ↑(Pohl.L₁ n) ^ 3 ≤ 125 * Pohl.D n ^ 4
+'Pohl.power_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerAudit.checked (C : ℤ) (N : ℕ) :
+  ∃ n a b,
+    N < n ∧
+      (∃ u v, 1 < u ∧ 1 < v ∧ n = u * v) ∧
+        (∀ (p : ℕ), Nat.Prime p → p ∣ n → N < p ∧ ¬p * p ∣ n) ∧
+          PowerAudit.longest n 1 a ∧
+            PowerAudit.longest n 2 b ∧ C < ↑a - 2 * ↑b ∧ 0 < ↑a - 2 * ↑b ∧ ↑a ^ 3 ≤ 125 * (↑a - 2 * ↑b) ^ 4
+'PowerAudit.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
